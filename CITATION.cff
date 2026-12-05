@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "Please cite the versioned preprint when using this study."
+title: "FieldShifter: Directed research transfer across 31 fields"
+type: dataset
+authors:
+  - family-names: Friedman
+    given-names: Daniel Ari
+    orcid: "https://orcid.org/0000-0001-6232-9096"
+    affiliation: "Active Inference Institute and College of the Redwoods"
+version: 0.3.0
+doi: 10.5281/zenodo.24878255
+url: "https://doi.org/10.5281/zenodo.24878255"
+repository-code: "https://github.com/ActiveInferenceInstitute/FieldShifter"
+preferred-citation:
+  type: article
+  title: "FieldShifter: Directed research transfer across 31 fields"
+  authors:
+    - family-names: Friedman
+      given-names: Daniel Ari
+      orcid: "https://orcid.org/0000-0001-6232-9096"
+  year: 2026
+  version: 0.3.0
+  doi: 10.5281/zenodo.24878255
+  url: "https://doi.org/10.5281/zenodo.24878255"

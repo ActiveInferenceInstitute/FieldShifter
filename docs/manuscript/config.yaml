@@ -1,0 +1,49 @@
+paper:
+  title: "FieldShifter: Directed research transfer across 31 fields"
+  subtitle: "A verified corpus of dissertation and grant drafts"
+  version: "0.3.0"
+  date: "2026-12-05"
+
+authors:
+  - name: "Daniel Ari Friedman"
+    orcid: "0000-0001-6232-9096"
+    affiliations:
+      - "Active Inference Institute, Crescent City, California, USA"
+      - "College of the Redwoods, Eureka, California, USA"
+
+publication:
+  doi: "10.5281/zenodo.24878255"
+  github_repository: "ActiveInferenceInstitute/FieldShifter"
+  repository_url: "https://github.com/ActiveInferenceInstitute/FieldShifter/tree/v0.3.0"
+  year: "2026"
+  transmission_bookends:
+    enabled: false
+
+keywords:
+  - "domain shifting"
+  - "research software"
+  - "provenance"
+  - "reproducibility"
+
+metadata:
+  language: "en"
+  geometry: "margin=0.55in"
+
+manuscript_dir: "docs/manuscript"
+
+analysis:
+  scripts:
+    - z_generate_manuscript_variables.py
+
+render:
+  formats:
+    pdf: true
+    html: true
+    slides: false
+    docx: false
+    epub: false
+
+bibliography:
+  references_path: "docs/manuscript/references.bib"
+  fail_on_missing: true
+  fail_on_unused: false

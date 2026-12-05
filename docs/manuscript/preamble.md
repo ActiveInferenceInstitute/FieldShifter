@@ -1,0 +1,39 @@
+```latex
+\usepackage{amsthm}
+\usepackage{graphicx}
+\usepackage{eso-pic}
+\usepackage{listings}
+\newtheorem{theorem}{Theorem}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+\newtheorem{example}{Example}
+
+\definecolor{FieldShifterPaper}{HTML}{FCECD3}
+\makeatletter
+\AddToHook{env/titlepage/begin}{%
+  \let\FieldShifterCoverAuthor\@author
+  \let\FieldShifterCoverDate\@date
+  \renewcommand{\@author}{\colorbox{FieldShifterPaper}{%
+    \begin{minipage}{.68\textwidth}\centering
+    \FieldShifterCoverAuthor
+    \end{minipage}}}%
+  \renewcommand{\@date}{\colorbox{FieldShifterPaper}{\FieldShifterCoverDate}}%
+}
+\makeatother
+\AddToHook{env/titlepage/end}{%
+  \AddToShipoutPictureBG*{\AtPageLowerLeft{%
+    \includegraphics[width=\paperwidth,height=\paperheight]{../data/frontmatter/fieldshifter-cover.png}%
+  }}%
+}
+\newcommand{\FieldShifterGraphicPage}[1]{%
+  \thispagestyle{empty}%
+  \noindent\makebox[\textwidth][c]{%
+    \setkeys{Gin}{width=\textwidth,height=.98\textheight,keepaspectratio}#1%
+  }\par\clearpage
+}
+\AddToHook{env/titlepage/after}{%
+  \FieldShifterGraphicPage{\includegraphics{../data/frontmatter/fieldshift-abstract-01.png}}%
+  \FieldShifterGraphicPage{\includegraphics{../data/frontmatter/fieldshift-abstract-02.png}}%
+  \FieldShifterGraphicPage{\includegraphics{../data/frontmatter/fieldshift-abstract-03.png}}%
+}
+```
