@@ -18,3 +18,10 @@ relative links with that browser. The numerical evidence is in the archive's
 The figure and browser code lives in `scripts/`. The render instructions
 describe the original build from retained research artifacts. The deposit includes
 the numerical evidence needed to recalculate the paper's reported summaries.
+
+The public snapshot's own checks (field roster manifest, manuscript variable
+names, script syntax) run without the retained artifacts:
+
+```sh
+uv run --locked pytest
+```
