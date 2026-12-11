@@ -1,0 +1,77 @@
+# AII sidecar — InstituteOS metadata. Schema: aii_platform.aii_sidecar
+meta:
+  sidecar_version: 1.2.1
+  updated: '2026-12-11'
+repo:
+  name: FieldShifter
+  slug: fieldshifter
+  full_name: ActiveInferenceInstitute/FieldShifter
+  description: Public study companion for directed research transfer across 31 fields,
+    with manuscript source, analytical figures, measurements and verification digests.
+institute:
+  category: research
+  maturity: released
+  steward: Active Inference Institute
+ecosystem:
+  relations:
+  - repo: ActiveInferenceInstitute/InstituteOS
+    relation: referenced-by
+    note: Federated via the InstituteOS .aii manifest.
+  links:
+    github: https://github.com/ActiveInferenceInstitute/FieldShifter
+    doi: https://doi.org/10.5281/zenodo.24878255
+artifacts:
+- path: README.md
+  kind: doc
+  description: Study overview and public checks.
+- path: CITATION.cff
+  kind: citation
+  description: Citation metadata.
+- path: RIGHTS.md
+  kind: doc
+  description: Rights and provenance statement.
+- path: pyproject.toml
+  kind: code
+  description: Python project configuration for the public checks.
+- path: docs/manuscript
+  kind: publication
+  description: Versioned manuscript source.
+- path: scripts
+  kind: code
+  description: Manuscript, figure and browser render code.
+- path: data
+  kind: data
+  description: Public numerical evidence and artifact fingerprints.
+- path: tests
+  kind: test
+  description: Public-snapshot checks.
+provenance:
+  license: All rights reserved (see RIGHTS.md)
+  citation:
+    doi: 10.5281/zenodo.24878255
+    text: FieldShifter - Directed research transfer across 31 fields (study companion
+      0.3.0).
+  current_release: 0.3.0
+instituteos:
+  tags:
+  - research-transfer
+  - manuscript
+  - reproducibility
+  - data
+  - python
+capabilities:
+- python-package
+- tested
+- publication
+- data
+tasks:
+  test:
+    cmd: uv run --locked pytest
+    description: Run the public-snapshot checks declared in the README.
+docs:
+- README.md
+- AGENTS.md
+- docs/README.md
+- docs/AGENTS.md
+- docs/INTEGRATION.md
+schema: aii-sidecar/v1
