@@ -35,3 +35,11 @@ target-only experiment.
   with the summary and underlying artifacts. The [render script](../scripts/render_manuscript.py)
   checks inputs before building the publication. The [rights statement](../RIGHTS.md)
   describes which material is outside the public snapshot.
+
+## Does reversing a field pair preserve the research question?
+
+Choose an ordered source and destination in the
+[transfer procedure](manuscript/02_methods.md). Find the corresponding cell and its
+transpose in the [matrix results](manuscript/03c_matrix_results.md). Compare what each
+proposal transfers, what the receiving field must supply and which observation could
+falsify the proposal.
