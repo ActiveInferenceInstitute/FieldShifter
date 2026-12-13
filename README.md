@@ -26,3 +26,7 @@ names, script syntax) run without the retained artifacts:
 ```sh
 uv run --locked pytest
 ```
+
+## Active Inference Skills
+
+See the [repository skill bundle](skills/README.md) for portable procedures, their source revisions, and installation instructions.
