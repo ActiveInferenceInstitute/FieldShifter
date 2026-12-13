@@ -6,6 +6,7 @@ drafts and 961 grant proposals. The public study companion provides pair-level
 stage counts, word counts, request times and verification digests.
 
 - [Preprint and study companion](https://doi.org/10.5281/zenodo.24878255)
+- [Study guide and evidence map](docs/README.md)
 - [Versioned manuscript source](docs/manuscript/)
 - [Citation](CITATION.cff)
 - [Rights and provenance](RIGHTS.md)
