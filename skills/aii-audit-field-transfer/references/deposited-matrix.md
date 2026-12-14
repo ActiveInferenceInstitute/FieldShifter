@@ -16,3 +16,7 @@ The catalogue receipt `field-aggregate` for the [versioned Zenodo deposit](https
 - Study revision `1002160ce911755df15454f6954036d460bc80ed` from the matrix and companion checkout `8ec2501ba25c100b8163cd53c2376c3b4da65789` from the audit receipt.
 
 Recompute Pearson correlation by taking the dissertation and grant word counts together for each `(source, target)` record. Joining the two variables by position after independently sorting them changes the comparison. Preserve the row relationship, exact matched count and exclusions, observed value, and the stored value's rounding to two decimal places. An aggregate audit addresses these deposited values without assessing causal transfer quality.
+
+## Detect a duplicate with the expected row count
+
+For synthetic fields A and B, the ordered roster is A→A, A→B, B→A, and B→B. Replacing B→A with a second A→B row preserves the count of four and keeps both diagonal rows. Compare exact pair keys and report the missing and repeated pairs separately before computing the aggregate.
