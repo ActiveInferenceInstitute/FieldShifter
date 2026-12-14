@@ -1,52 +1,52 @@
 {
-  "schema": "aii-host-skill-bundle/v1",
+  "host_baseline": "9dd650abcee4414b780829c35147ebab3df45785",
   "host_repository": "ActiveInferenceInstitute/FieldShifter",
-  "host_baseline": "986de84ffdfe6899d8872318b3e4d9f360ead280",
-  "skills_source": {
-    "repository": "ActiveInferenceInstitute/aii-active-inference-skills",
-    "commit": "a51b4323f4aab07011948cb223203b9410a256e5"
-  },
+  "schema": "aii-host-skill-bundle/v1",
   "selected_ids": [
     "aii-audit-field-transfer",
     "aii-reproduce-artifact",
     "aii-trace-research-claim"
   ],
   "selection": {
-    "repository": "ActiveInferenceInstitute/FieldShifter",
-    "revision": "8ec2501ba25c100b8163cd53c2376c3b4da65789",
-    "url": "https://github.com/ActiveInferenceInstitute/FieldShifter/blob/8ec2501ba25c100b8163cd53c2376c3b4da65789/README.md",
     "direct_skills": [
       "aii-audit-field-transfer",
       "aii-reproduce-artifact",
       "aii-trace-research-claim"
     ],
     "prerequisite_skills": [],
+    "repository": "ActiveInferenceInstitute/FieldShifter",
+    "revision": "8ec2501ba25c100b8163cd53c2376c3b4da65789",
     "routes": [
       {
-        "route_id": "fieldshifter-public-matrix",
+        "qualification": "pass",
         "revision": "8ec2501ba25c100b8163cd53c2376c3b4da65789",
-        "url": "https://github.com/ActiveInferenceInstitute/FieldShifter/blob/8ec2501ba25c100b8163cd53c2376c3b4da65789/README.md",
+        "route_id": "fieldshifter-public-matrix",
+        "run_ids": [
+          "field-aggregate"
+        ],
         "runtime": "local",
         "skills": [
           "aii-audit-field-transfer"
         ],
-        "qualification": "pass",
-        "run_ids": [
-          "field-aggregate"
-        ]
+        "url": "https://github.com/ActiveInferenceInstitute/FieldShifter/blob/8ec2501ba25c100b8163cd53c2376c3b4da65789/README.md"
       },
       {
-        "route_id": "repo-1485214840",
+        "qualification": "reference",
         "revision": "8ec2501ba25c100b8163cd53c2376c3b4da65789",
-        "url": "https://github.com/ActiveInferenceInstitute/FieldShifter/blob/8ec2501ba25c100b8163cd53c2376c3b4da65789/README.md",
+        "route_id": "repo-1485214840",
+        "run_ids": [],
         "runtime": null,
         "skills": [
           "aii-trace-research-claim",
           "aii-reproduce-artifact"
         ],
-        "qualification": "reference",
-        "run_ids": []
+        "url": "https://github.com/ActiveInferenceInstitute/FieldShifter/blob/8ec2501ba25c100b8163cd53c2376c3b4da65789/README.md"
       }
-    ]
+    ],
+    "url": "https://github.com/ActiveInferenceInstitute/FieldShifter/blob/8ec2501ba25c100b8163cd53c2376c3b4da65789/README.md"
+  },
+  "skills_source": {
+    "commit": "bf2042e70430b9ec5787559c7fca26b87d3c15aa",
+    "repository": "ActiveInferenceInstitute/aii-active-inference-skills"
   }
 }
