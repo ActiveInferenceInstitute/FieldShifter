@@ -1,5 +1,5 @@
 {
-  "host_baseline": "9dd650abcee4414b780829c35147ebab3df45785",
+  "host_baseline": "ef1fcb02f9feeb1bd1d29d8e46956d6817e9f097",
   "host_repository": "ActiveInferenceInstitute/FieldShifter",
   "schema": "aii-host-skill-bundle/v1",
   "selected_ids": [
@@ -46,7 +46,7 @@
     "url": "https://github.com/ActiveInferenceInstitute/FieldShifter/blob/8ec2501ba25c100b8163cd53c2376c3b4da65789/README.md"
   },
   "skills_source": {
-    "commit": "bf2042e70430b9ec5787559c7fca26b87d3c15aa",
+    "commit": "761c730cfb47d6cc0b775033f49716ba019447a8",
     "repository": "ActiveInferenceInstitute/aii-active-inference-skills"
   }
 }
