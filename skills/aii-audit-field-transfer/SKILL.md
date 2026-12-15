@@ -17,7 +17,7 @@ Use this skill to verify a scope-limited result from the original, versioned Fie
 
 ## First check
 
-The `field-aggregate` receipt reports 31 fields, 961 unique ordered pairs, 31 diagonal pairs, and 961 completed rows at each of four stages. Pearson correlation of matched dissertation and grant word counts was `0.24090223421677023`, which rounds to the deposited `0.24`. Use the reference for the archive and matrix identities before comparing a new observation.
+Use the deposited matrix identity and report unique ordered pairs, completed stages, and the matched sample for correlation. The retained result has 961 unique pairs and places the correlation at 0.24 to two places. If one row is duplicated and another disappears, the overall row count can still be 961. Report both pair defects before interpreting the aggregate.
 
 ## Return a record
 

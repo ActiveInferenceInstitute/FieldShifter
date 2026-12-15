@@ -20,3 +20,7 @@ Recompute Pearson correlation by taking the dissertation and grant word counts t
 ## Detect a duplicate with the expected row count
 
 For synthetic fields A and B, the ordered roster is A→A, A→B, B→A, and B→B. Replacing B→A with a second A→B row preserves the count of four and keeps both diagonal rows. Compare exact pair keys and report the missing and repeated pairs separately before computing the aggregate.
+
+## Retain the matched denominator for the reported statistic
+
+After verifying the ordered keys, select rows that have both dissertation and grant word counts in the same pair. Retain the keys with a missing count and exclude them from both vectors under the matched-pair rule. If a recalculation uses a different missing-value filter, report its denominator and statistic separately. An apparent discrepancy caused by comparing differently filtered rows cannot establish that the deposited arithmetic is wrong.
