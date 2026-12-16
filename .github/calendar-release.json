@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "repository": "ActiveInferenceInstitute/FieldShifter",
+  "tag": "v2026.12.16",
+  "mode": "snapshot",
+  "anchors": [
+    "README.md",
+    "pyproject.toml",
+    "CITATION.cff",
+    "uv.lock",
+    ".github/workflows/tests.yml"
+  ],
+  "rationale": "The study environment and its software citation describe the DOI-bound numerical experiments."
+}
