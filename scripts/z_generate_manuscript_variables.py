@@ -14,6 +14,7 @@ from datetime import datetime
 from itertools import product
 from pathlib import Path
 from statistics import median, quantiles
+from string import punctuation
 from typing import Any
 
 TOKEN = re.compile(r"\{\{([^{}\n]+)\}\}")
@@ -26,6 +27,7 @@ MATRIX_SUMMARY_LIMIT = 8 * 1024 * 1024
 MATRIX_ARTIFACT_LIMIT = 4 * 1024 * 1024
 MATRIX_TEXT = re.compile(r"[A-Za-z0-9][A-Za-z0-9._:/@+-]{0,199}")
 MATRIX_MODEL = re.compile(r"~?[A-Za-z0-9][A-Za-z0-9._:/@+-]{0,199}")
+_MARKDOWN_PUNCTUATION = str.maketrans({char: f"&#{ord(char)};" for char in punctuation})
 MATRIX_FIGURES = {
     "role_comparison": "Word counts for same-field and cross-field pairs, with each document type on its own word scale. Markers show medians, thick bands span the interquartile range and thin lines span the tenth to ninetieth percentiles. Each row reports its number of admitted drafts.",
     "coverage": "Draft length by direction. Each cell shows the percent difference from the median word count for its document type. Marginal strips summarize target columns above and source rows at right on the same scale. Diagonals are self-pairs and grey denotes an unavailable document. Colorbar extensions identify values beyond the display limits.",
@@ -337,7 +339,10 @@ def _length_summary(summary: dict[str, Any]) -> str:
 
 
 def _corpus_variables(summary: dict[str, Any], *, public_edition: bool = False) -> dict[str, str]:
-    side = len(summary["fields"])
+    fields = summary["fields"]
+    source = next(field["label"] for field in fields if field["id"] == "Synthetic_Astronomy")
+    target = next(field["label"] for field in fields if field["id"] == "Synthetic_Cooking")
+    side = len(fields)
     destination = "evidence" if public_edition else "document"
     html_label = f"Open the {side} × {side} {destination} matrix"
     contents = (
@@ -359,6 +364,8 @@ def _corpus_variables(summary: dict[str, Any], *, public_edition: bool = False) 
             rf"`\href{{../web/matrix/index.html}}{{Open the companion {destination} matrix}}`{{=latex}}"
         ),
         "FS_CORPUS_CONTENTS": contents,
+        "FS_CORPUS_EXAMPLE_SOURCE": source.strip().translate(_MARKDOWN_PUNCTUATION),
+        "FS_CORPUS_EXAMPLE_TARGET": target.strip().translate(_MARKDOWN_PUNCTUATION),
         "FS_CORPUS_GRID": r"`\input{../data/fieldshifter-corpus-matrix.tex}`{=latex}",
     }
 
