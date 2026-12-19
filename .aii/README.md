@@ -23,7 +23,7 @@ Institute repositories without touching this project's own content. The schema i
 | Category | `research` |
 | Status | `active` |
 | Maturity | `released` |
-| License | `All rights reserved (see RIGHTS.md)` |
+| License | `MIT (code) and CC-BY-4.0 (written material); see RIGHTS.md` |
 | Default branch | `main` |
 | Homepage | — |
 | Tags | `research-transfer`, `manuscript`, `reproducibility`, `data`, `python` |

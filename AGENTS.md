@@ -19,14 +19,16 @@ and original deployment files are outside it.
 - Distribution: `fieldshifter-study` (not installable; `package = false`)
 - Python: 3.14, pinned by [`.python-version`](.python-version)
 
-## Rights are reserved on purpose
+## Licenses
 
-[`RIGHTS.md`](RIGHTS.md) states that rights in the original manuscript, figures
-and study material are reserved, and that public access grants no additional
-reuse rights. There is deliberately no `LICENSE` file granting more.
+[`RIGHTS.md`](RIGHTS.md) is the source of truth. Code is MIT ([`LICENSE`](LICENSE));
+written material and the field-input manifest are CC-BY-4.0
+([`LICENSE-CC-BY-4.0`](LICENSE-CC-BY-4.0)); each directory under `skills/` keeps
+its own license. The cover image is not covered by either license.
 
-- Do not propose, add or apply a permissive licence, and do not add SPDX
-  headers that imply one. This is not an oversight to fix.
+- Do not change a license, add SPDX headers that contradict this split, or widen
+  what is licensed (for example the cover image) without the repository owner's
+  say-so.
 - Do not copy retained dissertation or grant text into this snapshot.
 - Third-party material (cited works, linked software, fonts) keeps its own
   terms; record them where they already are rather than restating them.
