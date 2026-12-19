@@ -46,7 +46,7 @@ artifacts:
   kind: test
   description: Public-snapshot checks.
 provenance:
-  license: All rights reserved (see RIGHTS.md)
+  license: MIT (code) and CC-BY-4.0 (written material); see RIGHTS.md
   citation:
     doi: 10.5281/zenodo.24878255
     text: FieldShifter - Directed research transfer across 31 fields (study companion
