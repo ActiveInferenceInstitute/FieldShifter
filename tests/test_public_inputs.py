@@ -6,7 +6,7 @@ import json
 import py_compile
 import re
 import sys
-from html import escape
+from html import escape, unescape
 from html.parser import HTMLParser
 from itertools import product
 from pathlib import Path
@@ -96,19 +96,41 @@ class MatrixPage(HTMLParser):
 
 def test_public_matrix_preserves_ordered_pairs(tmp_path: Path) -> None:
     manifest = json.loads((ROOT / variables.FIELD_INPUT_MANIFEST).read_text(encoding="utf-8"))
+    source_label = "Astronomical sciences"
+    target_label = "Cooking & food studies"
+    example_labels = {
+        "Synthetic_Astronomy": source_label,
+        "Synthetic_Cooking": target_label,
+    }
     fields = [
-        {"id": name, "label": name.removeprefix("Synthetic_").replace("_", " ")}
-        for name in manifest["fields"]
+        {"id": name, "label": example_labels.get(name, f"Field {number}")}
+        for number, name in enumerate(manifest["fields"], start=1)
     ]
     # Exercise public navigation with the manifest roster, not invented output records.
     pairs = [
         {"source": source["id"], "target": target["id"], "stages": {}}
         for source, target in product(fields, repeat=2)
     ]
+    summary = {
+        "fields": fields,
+        "pairs": pairs,
+        "expected_pairs": len(pairs),
+        "stages": {stage: {"completed": 0} for stage in variables.MATRIX_STAGES},
+        "model": {"id": "test-model"},
+        "run_id": "navigation-test",
+        "source_revision": "0" * 40,
+        "observed_at": "2000-01-01T00:00:00+00:00",
+    }
     matrix_web.build_matrix_web(
-        tmp_path, {"fields": fields, "pairs": pairs},
-        ROOT / "docs/manuscript/browser", public_edition=True,
+        tmp_path, summary, ROOT / "docs/manuscript/browser", public_edition=True,
     )
+
+    values = variables._matrix_variables(summary, variables._role_comparison(summary), public_edition=True)
+    values.update(variables._length_structure_variables(None))
+    values["FS_SOURCE_REVISION"] = summary["source_revision"]
+    variables.validate_variables({path.name: path.read_text(encoding="utf-8") for path in SECTIONS}, values)
+    assert unescape(values["FS_CORPUS_EXAMPLE_SOURCE"]) == source_label
+    assert unescape(values["FS_CORPUS_EXAMPLE_TARGET"]) == target_label
 
     def check_matrix(html: str) -> None:
         parser = MatrixPage()
@@ -149,7 +171,9 @@ def test_public_matrix_preserves_ordered_pairs(tmp_path: Path) -> None:
 
     # Leave the cell and destination intact; transpose just one direction label.
     swapped = html.replace(
-        'aria-label="Astronomy → Cooking ·', 'aria-label="Cooking → Astronomy ·', 1,
+        f'aria-label="{escape(f"{source_label} → {target_label}")} ·',
+        f'aria-label="{escape(f"{target_label} → {source_label}")} ·',
+        1,
     )
     with pytest.raises(AssertionError, match="Wrong direction"):
         check_matrix(swapped)
