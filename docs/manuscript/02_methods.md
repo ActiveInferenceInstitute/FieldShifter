@@ -9,6 +9,16 @@ $$
 |\{(i,j)\in\mathcal{P}:i\ne j\}|=K(K-1).
 $$ {#eq:ordered-design}
 
+The public field-input manifest lists 31 field identifiers, so the browser has
+$31^2=961$ ordered cells: $31\times30=930$ cross-field directions and 31
+self-pairs. To trace a pair, use the **Astronomy** source row and **Cooking**
+target column (`Synthetic_Astronomy` and `Synthetic_Cooking` in the manifest).
+That cell opens **Astronomy → Cooking**. Its reverse opens **Cooking →
+Astronomy**, at the Cooking row and Astronomy column, not the original cell.
+The Astronomy row and Astronomy column meet once, at **Astronomy →
+Astronomy** on the diagonal; there is no separate reverse page for that pair.
+These examples locate public stage records, not evidence of draft quality.
+
 ## Stage coverage and artifact admission
 
 ::: {.definition #def:admitted-artifact title="Admitted stage artifact"}
