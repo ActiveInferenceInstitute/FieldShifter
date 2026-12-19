@@ -9,7 +9,7 @@ stage counts, word counts, request times and verification digests.
 - [Study guide and evidence map](docs/README.md)
 - [Versioned manuscript source](docs/manuscript/)
 - [Citation](CITATION.cff)
-- [Rights and provenance](RIGHTS.md)
+- [Rights and provenance](RIGHTS.md): code is MIT ([`LICENSE`](LICENSE)); written material is CC-BY-4.0 ([`LICENSE-CC-BY-4.0`](LICENSE-CC-BY-4.0))
 
 Download `FieldShifter-study.zip` from the Zenodo record and open
 `web/index.html` to use the searchable matrix. The PDF in the archive shares

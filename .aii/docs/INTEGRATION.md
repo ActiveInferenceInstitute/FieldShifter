@@ -12,7 +12,7 @@
 | Steward | Active Inference Institute |
 | Default branch | `main` |
 | Current release | 0.3.0 |
-| License | `All rights reserved (see RIGHTS.md)` |
+| License | `MIT (code) and CC-BY-4.0 (written material); see RIGHTS.md` |
 | Citation | FieldShifter - Directed research transfer across 31 fields (study companion 0.3.0). |
 
 ## Federation
