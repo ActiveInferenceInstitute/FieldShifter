@@ -49,7 +49,7 @@
     active = cell || null;
     open.disabled = !active?.querySelector('a');
     if (!active) {
-      status.textContent = 'Choose two fields or select a cell below.';
+      status.textContent = 'Choose a source row and a target column, or select a cell below. The diagonal contains one self-pair per field.';
       return;
     }
 
@@ -59,7 +59,9 @@
     columns[active.dataset.column].classList.add('is-selected');
     source.value = active.dataset.row;
     target.value = active.dataset.column;
-    status.textContent = active.title || link.getAttribute('aria-label');
+    const description = active.title || link.getAttribute('aria-label');
+    const roles = source.value === target.value ? 'Self-pair (source → target)' : 'Source → target';
+    status.textContent = `${roles}: ${description}`;
     if (link) setTabStop(link);
     if (reveal) revealCell(active);
     if (focus && link) link.focus();
@@ -87,6 +89,7 @@
     return null;
   }
 
+  selectCell(null);
   form.hidden = false;
   links.forEach(link => { link.tabIndex = -1; });
   setTabStop(links[0]);
