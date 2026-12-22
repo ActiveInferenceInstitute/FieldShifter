@@ -228,3 +228,17 @@ def test_validate_variables_refuses_mismatches(
 @pytest.mark.parametrize("script", sorted((ROOT / "scripts").glob("*.py")), ids=lambda p: p.name)
 def test_scripts_compile(script: Path, tmp_path: Path) -> None:
     py_compile.compile(str(script), cfile=str(tmp_path / "out.pyc"), doraise=True)
+
+
+def test_matrix_artifact_rejects_a_zero_word_count() -> None:
+    record = {
+        "path": "docs/manuscript/99_matrix.md",
+        "words": 0,
+        "tokens": 0,
+        "seconds": 0.0,
+        "sha256": "0" * 64,
+    }
+    with pytest.raises(ValueError, match="word or token count"):
+        variables._matrix_artifact_path(record)
+    record["words"] = 1
+    assert variables._matrix_artifact_path(record) == Path("docs/manuscript/99_matrix.md")
