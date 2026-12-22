@@ -74,6 +74,10 @@ def _matrix_int(value: object) -> bool:
     return type(value) is int and value >= 0
 
 
+def _matrix_positive_int(value: object) -> bool:
+    return type(value) is int and value > 0
+
+
 def _matrix_timestamp(value: object) -> datetime:
     if not isinstance(value, str):
         raise ValueError("Matrix timestamps must be ISO 8601 strings.")
@@ -114,7 +118,7 @@ def _matrix_artifact_path(record: object) -> Path:
     path = Path(label)
     if path.is_absolute() or ".." in path.parts or path.as_posix() != label or path.suffix != ".md":
         raise ValueError(f"Matrix artifact must use a canonical relative Markdown path: {label}")
-    if not _matrix_int(record.get("words")) or not _matrix_int(record.get("tokens")):
+    if not _matrix_positive_int(record.get("words")) or not _matrix_int(record.get("tokens")):
         raise ValueError(f"Invalid matrix artifact word or token count: {label}")
     seconds = record.get("seconds")
     if type(seconds) not in (int, float) or not math.isfinite(seconds) or seconds < 0:
