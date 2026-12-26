@@ -198,7 +198,8 @@ def read_matrix_summary(
     if ids != field_ids:
         raise ValueError("Matrix field identifiers disagree with the pinned field roster.")
     expected = set(product(ids, repeat=2))
-    if summary.get("expected_pairs") != len(expected):
+    planned = summary.get("expected_pairs")
+    if not _matrix_int(planned) or planned != len(expected):
         raise ValueError("Matrix planned pair count disagrees with its field roster.")
 
     pairs = summary.get("pairs")

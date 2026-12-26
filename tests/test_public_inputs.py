@@ -112,15 +112,28 @@ def test_public_matrix_preserves_ordered_pairs(tmp_path: Path) -> None:
         for source, target in product(fields, repeat=2)
     ]
     summary = {
+        "schema": "fieldshifter.matrix-summary.v1",
+        "archive_subtree": manifest["archive_subtree"],
         "fields": fields,
         "pairs": pairs,
         "expected_pairs": len(pairs),
-        "stages": {stage: {"completed": 0} for stage in variables.MATRIX_STAGES},
+        "stages": {
+            stage: {"completed": 0, "expected": len(pairs)} for stage in variables.MATRIX_STAGES
+        },
         "model": {"id": "test-model"},
         "run_id": "navigation-test",
         "source_revision": "0" * 40,
+        "started_at": "2000-01-01T00:00:00+00:00",
         "observed_at": "2000-01-01T00:00:00+00:00",
     }
+    # An integral JSON float would compare equal but print as a fractional pair count.
+    path = tmp_path / variables.MATRIX_FILENAME
+    path.write_text(json.dumps({**summary, "expected_pairs": float(len(pairs))}), encoding="utf-8")
+    with pytest.raises(ValueError, match="planned pair count"):
+        variables.read_matrix_summary(path, manifest)
+
+    path.write_text(json.dumps(summary), encoding="utf-8")
+    _, summary = variables.read_matrix_summary(path, manifest)
     matrix_web.build_matrix_web(
         tmp_path, summary, ROOT / "docs/manuscript/browser", public_edition=True,
     )
